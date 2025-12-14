@@ -1,0 +1,608 @@
+{
+	"info": {
+		"name": "Inspecciones Vehiculares API",
+		"description": "Colección completa de endpoints para el sistema de inspecciones vehiculares",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{access_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "1. Autenticación",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"access_token\", jsonData.access);",
+									"pm.environment.set(\"refresh_token\", jsonData.refresh);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/auth/login/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "auth", "login", ""]
+						}
+					}
+				},
+				{
+					"name": "Refresh Token",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"pm.environment.set(\"access_token\", jsonData.access);"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"refresh\": \"{{refresh_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/auth/refresh/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "auth", "refresh", ""]
+						}
+					}
+				},
+				{
+					"name": "Verify Token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"token\": \"{{access_token}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/auth/verify/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "auth", "verify", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Usuarios",
+			"item": [
+				{
+					"name": "Listar Roles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/roles/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "roles", ""]
+						}
+					}
+				},
+				{
+					"name": "Listar Usuarios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/usuarios/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "usuarios", ""]
+						}
+					}
+				},
+				{
+					"name": "Crear Usuario",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"conductor01\",\n    \"password\": \"conductor123\",\n    \"password2\": \"conductor123\",\n    \"email\": \"conductor01@example.com\",\n    \"first_name\": \"Juan\",\n    \"last_name\": \"Pérez\",\n    \"rol\": 2,\n    \"telefono\": \"3001234567\",\n    \"documento_identidad\": \"1234567890\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/usuarios/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "usuarios", ""]
+						}
+					}
+				},
+				{
+					"name": "Mi Perfil",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/usuarios/perfil/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "usuarios", "perfil", ""]
+						}
+					}
+				},
+				{
+					"name": "Actualizar Mi Perfil",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"nuevo@email.com\",\n    \"first_name\": \"Nombre\",\n    \"last_name\": \"Apellido\",\n    \"telefono\": \"3009876543\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/usuarios/perfil/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "usuarios", "perfil", ""]
+						}
+					}
+				},
+				{
+					"name": "Cambiar Contraseña",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"old_password\": \"admin\",\n    \"new_password\": \"nueva_password\",\n    \"new_password2\": \"nueva_password\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/usuarios/cambiar_password/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "usuarios", "cambiar_password", ""]
+						}
+					}
+				},
+				{
+					"name": "Listar Conductores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/users/usuarios/conductores/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "usuarios", "conductores", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Flota",
+			"item": [
+				{
+					"name": "Listar Sectores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/fleet/sectores/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "sectores", ""]
+						}
+					}
+				},
+				{
+					"name": "Crear Sector",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Sector Norte\",\n    \"descripcion\": \"Zona norte de la ciudad\",\n    \"codigo\": \"NORTE\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/fleet/sectores/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "sectores", ""]
+						}
+					}
+				},
+				{
+					"name": "Listar Vehículos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/fleet/vehiculos/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "vehiculos", ""]
+						}
+					}
+				},
+				{
+					"name": "Crear Vehículo",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"placa\": \"ABC123\",\n    \"marca\": \"Toyota\",\n    \"modelo\": \"Hilux\",\n    \"año\": 2023,\n    \"color\": \"Blanco\",\n    \"sector\": 1,\n    \"numero_interno\": \"V001\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/fleet/vehiculos/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "vehiculos", ""]
+						}
+					}
+				},
+				{
+					"name": "Mis Vehículos (Conductor)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/fleet/vehiculos/mis_vehiculos/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "vehiculos", "mis_vehiculos", ""]
+						}
+					}
+				},
+				{
+					"name": "Vehículos Operativos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/fleet/vehiculos/operativos/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "vehiculos", "operativos", ""]
+						}
+					}
+				},
+				{
+					"name": "Vehículos No Operativos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/fleet/vehiculos/no_operativos/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "vehiculos", "no_operativos", ""]
+						}
+					}
+				},
+				{
+					"name": "Asignar Vehículo a Conductor",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"conductor\": 2,\n    \"vehiculo\": 1,\n    \"observaciones\": \"Asignación inicial\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/fleet/asignaciones/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "fleet", "asignaciones", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Inspecciones",
+			"item": [
+				{
+					"name": "Listar Preguntas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inspections/preguntas/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "preguntas", ""]
+						}
+					}
+				},
+				{
+					"name": "Preguntas de Salud",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inspections/preguntas/preguntas_salud/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "preguntas", "preguntas_salud", ""]
+						}
+					}
+				},
+				{
+					"name": "Preguntas de Vehículo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inspections/preguntas/preguntas_vehiculo/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "preguntas", "preguntas_vehiculo", ""]
+						}
+					}
+				},
+				{
+					"name": "Crear Pregunta",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"texto\": \"¿Los frenos funcionan correctamente?\",\n    \"ambito\": \"VEHICULO\",\n    \"tipo_respuesta\": 1,\n    \"nivel_riesgo\": 1,\n    \"grupo_tipo\": 1,\n    \"orden\": 1,\n    \"activa\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inspections/preguntas/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "preguntas", ""]
+						}
+					}
+				},
+				{
+					"name": "Estadísticas de Inspecciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inspections/inspecciones/estadisticas/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "inspecciones", "estadisticas", ""]
+						}
+					}
+				},
+				{
+					"name": "Mis Inspecciones (Conductor)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inspections/inspecciones/mis_inspecciones/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "inspecciones", "mis_inspecciones", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Flujo de Inspección",
+			"item": [
+				{
+					"name": "Paso 1: Iniciar Inspección",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"vehiculo_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inspections/flujo/iniciar_inspeccion/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "flujo", "iniciar_inspeccion", ""]
+						}
+					}
+				},
+				{
+					"name": "Paso 2: Reporte de Salud",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"apto\": true,\n    \"observaciones\": \"Me siento bien, sin síntomas\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inspections/flujo/enviar_reporte_salud/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "flujo", "enviar_reporte_salud", ""]
+						}
+					}
+				},
+				{
+					"name": "Paso 3: Obtener Preguntas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/inspections/flujo/obtener_preguntas_vehiculo/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "flujo", "obtener_preguntas_vehiculo", ""]
+						}
+					}
+				},
+				{
+					"name": "Paso 4: Enviar Inspección",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"vehiculo_id\": 1,\n    \"reporte_salud_id\": 1,\n    \"observaciones_generales\": \"Inspección completada sin novedad\",\n    \"respuestas\": [\n        {\n            \"pregunta_id\": 1,\n            \"valor_respuesta\": \"SI\"\n        },\n        {\n            \"pregunta_id\": 2,\n            \"valor_respuesta\": \"SI\"\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/inspections/flujo/enviar_inspeccion_completa/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "inspections", "flujo", "enviar_inspeccion_completa", ""]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Notificaciones",
+			"item": [
+				{
+					"name": "Mis Notificaciones",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/notifications/notificaciones/mis_notificaciones/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "notifications", "notificaciones", "mis_notificaciones", ""]
+						}
+					}
+				},
+				{
+					"name": "Notificaciones No Leídas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/notifications/notificaciones/no_leidas/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "notifications", "notificaciones", "no_leidas", ""]
+						}
+					}
+				},
+				{
+					"name": "Contador No Leídas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/notifications/notificaciones/contador_no_leidas/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "notifications", "notificaciones", "contador_no_leidas", ""]
+						}
+					}
+				},
+				{
+					"name": "Marcar Como Leída",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/notifications/notificaciones/1/marcar_leida/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "notifications", "notificaciones", "1", "marcar_leida", ""]
+						}
+					}
+				},
+				{
+					"name": "Marcar Todas Como Leídas",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"marcar_todas\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/notifications/notificaciones/marcar_multiples_leidas/",
+							"host": ["{{base_url}}"],
+							"path": ["api", "notifications", "notificaciones", "marcar_multiples_leidas", ""]
+						}
+					}
+				}
+			]
+		}
+	]
+}
+
+
+
+
+
+
+
+
+
+
+
+

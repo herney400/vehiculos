@@ -1,0 +1,64 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# Variable para la IP de la App (para que el script de DB la use)
+APP_IP = "192.168.56.10"
+DB_IP = "192.168.56.11"
+
+Vagrant.configure("2") do |config|
+  config.vm.boot_timeout = 600 # 600 segundos
+  # ------------------------------------
+  # 1. VM: Servidor de Aplicación (app)
+  # ------------------------------------
+  config.vm.define "app" do |app|
+    app.vm.box = "ubuntu/jammy64"
+    app.vm.hostname = "app-server"
+
+    # Red privada para comunicarse con la VM de la DB
+    app.vm.network "private_network", ip: APP_IP
+
+    # Puerto para acceder al servidor de Django desde tu máquina (host)
+    app.vm.network "forwarded_port", guest: 8000, host: 8000
+
+    # Sincroniza la carpeta actual con /vagrant en la VM
+    # Aquí es donde vivirá tu código de Django
+    config.vm.synced_folder ".", "/vagrant", disabled: false
+
+    # Aumentar la memoria es una buena idea para el desarrollo
+    app.vm.provider "virtualbox" do |vb|
+
+      vb.memory = "2048"
+      vb.cpus = 2
+      vb.gui = true
+    end
+
+    # Ejecuta el script de aprovisionamiento para la app
+    app.vm.provision "shell", path: "app_provision.sh"
+  end
+
+  # ------------------------------------
+  # 2. VM: Servidor de Base de Datos (db)
+  # ------------------------------------
+  config.vm.define "db" do |db|
+    db.vm.box = "ubuntu/jammy64"
+    db.vm.hostname = "db-server"
+
+    # Red privada para que la VM de la app se conecte
+    db.vm.network "private_network", ip: DB_IP
+
+    # ¡No redireccionamos el puerto 5432 (Postgres) al host!
+    # Esto es intencional. Forzamos a que solo la VM 'app'
+    # pueda acceder a la base de datos. Es más seguro.
+
+    db.vm.provider "virtualbox" do |vb|
+      vb.memory = "1024"
+      vb.cpus = 2
+      vb.gui = true
+    end
+
+    # Ejecuta el script de aprovisionamiento para la DB
+    # Pasamos la IP de la APP como argumento al script
+    db.vm.provision "shell", path: "db_provision.sh", args: [APP_IP]
+  end
+
+end
